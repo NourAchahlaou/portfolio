@@ -2,7 +2,7 @@ import { portfolioApi } from '../../api/index.js';
 import CrudTab from './CrudTab.jsx';
 import { Field, Input, Textarea, Checkbox } from './FormFields.jsx';
 
-const EMPTY = { title: '', description: '', tech: '', github: '', live: '', featured: false };
+const EMPTY = { title: '', description: '', tech: '', github: '', live: '', image: '', video: '', featured: false };
 
 export default function ProjectsTab() {
   return (
@@ -28,14 +28,24 @@ export default function ProjectsTab() {
           <Field label="tech (comma-separated)"><Input value={form.tech} onChange={setField('tech')} placeholder="React, Node.js, Docker…" /></Field>
           <Field label="github url"><Input value={form.github} onChange={setField('github')} placeholder="https://github.com/…" /></Field>
           <Field label="live url"><Input value={form.live} onChange={setField('live')} placeholder="https://…" /></Field>
+          <Field label="cover image url"><Input value={form.image} onChange={setField('image')} placeholder="/projects/name.jpg or https://…" /></Field>
+          <Field label="demo video url (mp4/webm, plays on hover)"><Input value={form.video} onChange={setField('video')} placeholder="/projects/name.mp4 or https://…" /></Field>
+          {form.image && !form.video && (
+            <img src={form.image} alt="" style={{ width: '100%', maxHeight: 140, objectFit: 'cover', borderRadius: 2, border: '1px solid var(--border)', marginBottom: '0.6rem' }} />
+          )}
           <Checkbox checked={form.featured} onChange={setField('featured')} label="Featured project" />
         </>
       )}
       renderRow={(item) => (
-        <>
-          <p style={{ fontFamily: 'var(--mono)', fontSize: '0.78rem', color: 'var(--txt)', marginBottom: '0.2rem' }}>{item.title}</p>
-          <p style={{ fontFamily: 'var(--mono)', fontSize: '0.65rem', color: 'var(--txt3)' }}>{item.tech?.join(' · ')}</p>
-        </>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          {item.image && (
+            <img src={item.image} alt="" style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 2, border: '1px solid var(--border)', flexShrink: 0 }} />
+          )}
+          <div>
+            <p style={{ fontFamily: 'var(--mono)', fontSize: '0.78rem', color: 'var(--txt)', marginBottom: '0.2rem' }}>{item.title}</p>
+            <p style={{ fontFamily: 'var(--mono)', fontSize: '0.65rem', color: 'var(--txt3)' }}>{item.tech?.join(' · ')}</p>
+          </div>
+        </div>
       )}
     />
   );

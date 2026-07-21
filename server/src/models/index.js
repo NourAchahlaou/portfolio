@@ -12,6 +12,8 @@ export const Project = model('Project', new Schema({
   tech:        [{ type: String, trim: true }],
   github:      { type: String, trim: true },
   live:        { type: String, trim: true },
+  image:       { type: String, trim: true }, // cover image URL, e.g. /projects/foo.jpg or a hosted URL
+  video:       { type: String, trim: true }, // short demo clip URL (mp4/webm), plays muted on hover
   featured:    { type: Boolean, default: false },
   order:       { type: Number, default: 0 },
 }, { timestamps: true }));
