@@ -1,0 +1,61 @@
+export const SEED_EXPERIENCE = [
+  {
+    company: 'AIRBUS ATLANTIC', order: 0,
+    role: 'Software Engineer Intern — Full Stack & ML',
+    period: '2024/05 – 2024/08 | 2025/01 – 2025/08',
+    location: 'Remote',
+    bullets: [
+      'Designed and shipped a microservices-based aerospace inspection platform enabling real-time component analysis at 30 FPS with 85%+ detection accuracy.',
+      'Built and optimized YOLOv8 training and inference pipelines with smart cropping and checkpoint-resume, tailored to NVIDIA T600 4 GB GPU constraints.',
+      'Developed industrial camera integration (Basler, HIKVISION) with piece traceability and automated compliance reporting aligned with aerospace quality standards.',
+      'Containerized and deployed the full stack (Docker, Nginx, PostgreSQL, Redis) with JWT-based authentication and production monitoring.',
+    ],
+    tech: ['FastAPI', 'React', 'Docker', 'PostgreSQL', 'Redis', 'YOLOv8', 'PyTorch', 'OpenCV'],
+  },
+  {
+    company: 'KAIROUAN ROSE', order: 1,
+    role: 'Full-Stack Engineer — Client Portal & Admin Backend (Freelance)',
+    period: '2026/03 – 2026/04',
+    location: 'Remote',
+    bullets: [
+      'Architected and built a production B2B platform for wholesale rose product sales, covering the full order lifecycle from negotiation through delivery and invoicing.',
+      'Developed the client portal in Next.js 15 App Router with TypeScript and Tailwind CSS, including a multi-step order request flow and real-time delivery dashboard.',
+      'Engineered a payment integrity pipeline on top of Paymee: HMAC-SHA256 webhook verification, idempotency guards, and independent API re-verification.',
+      'Configured Payload CMS 3.x as the admin backend with state-machine-enforced order lifecycles and a daily reconciliation job.',
+    ],
+    tech: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'Payload CMS', 'PostgreSQL', 'Clerk', 'Paymee'],
+  },
+  {
+    company: 'AMEN BANK', order: 2,
+    role: 'Full-Stack Intern — Secure Money Transfer System',
+    period: '2023/07 – 2023/09',
+    location: 'Tunis, Tunisia',
+    bullets: [
+      'Built a money transfer management interface supporting domestic, international, and P2P transfers, reducing transaction errors by 30%.',
+      'Implemented two-factor authentication and end-to-end encryption, contributing to a 10% decrease in security incidents.',
+    ],
+    tech: ['Spring Boot', 'JavaScript', 'PostgreSQL', 'Spring Security'],
+  },
+];
+
+export const SEED_PROJECTS = [
+  {
+    title: 'ELDSYNC — Elderly Care Platform', order: 0, featured: true,
+    description: 'Web platform for elderly care featuring health tracking, teleconsultation, and real-time messaging and video communication via WebSocket and WebRTC.',
+    tech: ['Spring Boot', 'Angular', 'Docker', 'MongoDB', 'MySQL', 'WebSocket', 'WebRTC', 'Flask'],
+  },
+  {
+    title: 'DevOps CI/CD Pipeline', order: 1, featured: true,
+    description: 'Complete CI/CD pipeline for a Spring Boot application: Jenkins automation, Docker containerization, Kubernetes orchestration, and Prometheus monitoring on Linux VMs (Vagrant/VMware).',
+    tech: ['Jenkins', 'Docker', 'Kubernetes', 'Ansible', 'Prometheus', 'Vagrant', 'Linux'],
+  },
+];
+
+export const SEED_SKILLS = [
+  { category: 'Languages',     items: ['Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C'],                         order: 0 },
+  { category: 'Frontend',      items: ['Next.js', 'React', 'Angular', 'Tailwind CSS', 'HTML5', 'CSS3'],                   order: 1 },
+  { category: 'Backend',       items: ['FastAPI', 'Flask', 'Spring Boot', 'REST APIs', 'WebSocket', 'JWT'],               order: 2 },
+  { category: 'Databases',     items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],                                         order: 3 },
+  { category: 'DevOps & Tools',items: ['Docker', 'Kubernetes', 'Jenkins', 'Ansible', 'Nginx', 'Git', 'Linux'],            order: 4 },
+  { category: 'AI / ML',       items: ['PyTorch', 'YOLOv8', 'OpenCV', 'Computer Vision'],                                 order: 5 },
+];
