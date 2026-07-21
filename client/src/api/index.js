@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+// In dev, Vite proxies /api → localhost:5000 (see vite.config.js).
+// In prod, set VITE_API_URL to your deployed server's URL (e.g. https://your-app.onrender.com/api).
+const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
 
 // Attach JWT on every request
 api.interceptors.request.use((config) => {

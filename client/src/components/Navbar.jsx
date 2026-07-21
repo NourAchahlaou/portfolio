@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
 const LINKS = [
-  { href: '#experience', label: 'experience', n: '01' },
-  { href: '#projects',   label: 'projects',   n: '02' },
-  { href: '#skills',     label: 'skills',     n: '03' },
-  { href: '#contact',    label: 'contact',    n: '04' },
+  { href: '#about',      label: 'about',      n: '01' },
+  { href: '#experience', label: 'experience', n: '02' },
+  { href: '#projects',   label: 'projects',   n: '03' },
+  { href: '#skills',     label: 'skills',     n: '04' },
+  { href: '#contact',    label: 'contact',    n: '05' },
 ];
 
 export default function Navbar() {

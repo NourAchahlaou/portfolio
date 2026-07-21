@@ -100,6 +100,35 @@ Log in at `/admin` → click **seed from cv** — populates MongoDB from your CV
 | GET    | /api/contact              | required | Admin: list messages     |
 | PATCH  | /api/contact/:id/read     | required | Mark message read        |
 
+## Deployment (free tier: Vercel + Render + Atlas)
+
+**1. Database — MongoDB Atlas**
+- Create a free M0 cluster at [mongodb.com/atlas](https://mongodb.com/atlas) (if you haven't already — you already have a cluster; just make sure the password was rotated, see security note below).
+- Database Access → create/confirm a user scoped to this DB only.
+- Network Access → add `0.0.0.0/0` (Render's IPs aren't static on the free tier — this is why a strong, non-guessable password matters).
+- Copy the connection string (`mongodb+srv://...`).
+
+**2. Server — Render**
+- Push this repo to GitHub (with the fixed `.env.example`, and after rotating the exposed password).
+- On [render.com](https://render.com), New → Blueprint → connect the repo. Render will read `render.yaml` at the repo root and configure the service.
+- Fill in the `sync: false` env vars in the Render dashboard: `MONGO_URI` (from step 1), `CLIENT_URL` (your Vercel URL — add after step 3, then redeploy), `SMTP_*` and `CONTACT_TO` (for the contact form to email you).
+- Deploy. Note the resulting URL, e.g. `https://portfolio-server-xxxx.onrender.com`.
+- Free-tier caveat: Render spins the service down after 15 min idle, so the first request after a quiet period takes ~30–50s to wake up. Fine for a portfolio; worth knowing before a recruiter hits it cold.
+
+**3. Client — Vercel**
+- On [vercel.com](https://vercel.com), New Project → import the same repo → set **Root Directory** to `client`.
+- Framework preset: Vite. Build command `pnpm build` (or `npm run build`), output `dist`.
+- Add env var `VITE_API_URL` = `https://<your-render-url>/api`.
+- Deploy. Note the resulting URL, e.g. `https://nour-portfolio.vercel.app`.
+- Go back to Render → set `CLIENT_URL` to this Vercel URL → redeploy the server so CORS allows it.
+
+**4. First-run admin seed**
+- Once both are live, `curl -X POST https://<render-url>/api/auth/seed -H "Content-Type: application/json" -d '{"username":"nour","password":"..."}'`, then log in at `<vercel-url>/admin` and seed the portfolio data.
+
+## Security note
+
+`server/.env` is git-ignored and was never committed. However **`server/.env.example` previously had a real (commented-out) Atlas connection string** committed in the initial commit, and the repo is public — treat that password as compromised and rotate it in Atlas regardless of anything else in this list.
+
 ## What's improved over v3
 
 - **Controllers separated from routes** — no business logic in route files

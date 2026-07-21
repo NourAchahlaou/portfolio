@@ -35,7 +35,7 @@ export default function Contact() {
       <div className="container">
         <SectionHeader
           tag="contact"
-          heading="Let's *work together*"
+          heading="Get in touch"
           sub="Open to full-time remote roles and freelance projects. I typically respond within a day."
         />
 

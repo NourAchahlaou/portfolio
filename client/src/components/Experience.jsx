@@ -16,7 +16,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <SectionHeader tag="experience" heading="Where I've *shipped*" />
+        <SectionHeader tag="experience" heading="Experience" sub="Internships and freelance work since 2023 — full-stack, ML, and a bit of embedded/industrial engineering." />
 
         {loading && <LoadingRows count={3} />}
         {error   && <EmptyState message={`// error: ${error}`} />}

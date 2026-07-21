@@ -93,9 +93,9 @@ export default function Hero() {
 
             <motion.div {...fadeUp(0.6)} style={{ display: 'flex', gap: '2rem' }}>
               {[
-                { n: '3+',  label: 'years building'      },
-                { n: '85%', label: 'ML accuracy @ Airbus' },
-                { n: '30fps', label: 'real-time vision'   },
+                { n: '12mo', label: 'at Airbus Atlantic'  },
+                { n: '85%',  label: 'ML detection accuracy' },
+                { n: '30fps', label: 'real-time inference'   },
               ].map(({ n, label }) => (
                 <div key={label}>
                   <p style={{ fontFamily: 'var(--mono)', fontSize: '1.3rem', color: 'var(--accent)', fontWeight: 500, lineHeight: 1 }}>{n}</p>
