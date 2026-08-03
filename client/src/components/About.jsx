@@ -45,8 +45,8 @@ export default function About() {
           >
             <p style={{ color: 'var(--txt2)', lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '1.25rem' }}>
               I finished my engineering degree at ESPRIT in December 2025. My background is
-              computer vision — I trained and shipped YOLOv8 inspection models at Airbus Atlantic,
-              tuned to run on a 4&nbsp;GB T600 GPU on the factory floor — but in practice I end up
+              computer vision. I trained and shipped YOLOv8 inspection models at Airbus Atlantic,
+              tuned to run on a 4&nbsp;GB T600 GPU on the factory floor, but in practice I end up
               owning the full stack: FastAPI or Spring Boot underneath, React or Next.js on top,
               Docker and Kubernetes to actually ship it.
             </p>
