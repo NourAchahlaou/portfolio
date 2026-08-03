@@ -17,7 +17,7 @@ export default function About() {
           >
             {imgOk ? (
               <img
-                src="\public\image.png"
+                src="image.png"
                 alt="Nour Achahlaou"
                 onError={() => setImgOk(false)}
                 style={{
