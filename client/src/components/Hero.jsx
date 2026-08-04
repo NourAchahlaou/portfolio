@@ -13,7 +13,7 @@ const LINES = [
   { text: '  open:     true,',                          cls: 'syn-prop' },
   { text: '};',                                         cls: 'syn-kw'   },
   { text: '',                                           cls: ''          },
-  { text: '// @ Airbus Atlantic — shipping 30fps ML',  cls: 'syn-cmt'  },
+  { text: '// @ Airbus Atlantic  shipping 30fps ML',  cls: 'syn-cmt'  },
 ];
 
 function SyntaxLine({ line }) {
@@ -81,7 +81,7 @@ export default function Hero() {
       <div className="container" style={{ width: '100%' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
 
-          {/* Left — editorial */}
+          {/* Left  editorial */}
           <div>
             <motion.p {...fadeUp(0.1)} style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--txt3)', letterSpacing: '0.2em', marginBottom: '1.5rem' }}>
               {t.hero.available.toUpperCase()} · 2026
@@ -123,7 +123,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right — code editor */}
+          {/* Right  code editor */}
           <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3, duration: 0.7 }}>
             <div className="editor-chrome">
               <TrafficLights />

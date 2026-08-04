@@ -18,17 +18,17 @@ export const getMailer = () => {
 
 export const sendContactEmail = async ({ name, email, subject, body }) => {
   const mailer = getMailer();
-  if (!mailer) return; // SMTP not configured — silently skip
+  if (!mailer) return; // SMTP not configured  silently skip
 
   await mailer.sendMail({
     from:    `"Portfolio Contact" <${process.env.SMTP_USER}>`,
     to:      process.env.CONTACT_TO || process.env.SMTP_USER,
     replyTo: email,
-    subject: `[Portfolio] ${subject || 'New message'} — from ${name}`,
+    subject: `[Portfolio] ${subject || 'New message'}  from ${name}`,
     html: `
       <h2 style="font-family:sans-serif">New portfolio message</h2>
       <p><strong>From:</strong> ${name} &lt;${email}&gt;</p>
-      <p><strong>Subject:</strong> ${subject || '—'}</p>
+      <p><strong>Subject:</strong> ${subject || ''}</p>
       <hr/>
       <p style="white-space:pre-wrap">${body}</p>
     `,

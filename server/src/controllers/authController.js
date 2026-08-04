@@ -17,7 +17,7 @@ export const login = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: 'username and password required' });
   }
 
-  // password is select:false in schema — must explicitly include it
+  // password is select:false in schema  must explicitly include it
   const admin = await Admin.findOne({ username }).select('+password');
   if (!admin || !(await bcrypt.compare(password, admin.password))) {
     return res.status(401).json({ message: 'Invalid credentials' });
@@ -31,7 +31,7 @@ export const getMe = asyncHandler(async (req, res) => {
   res.json({ username: req.user.username });
 });
 
-// POST /api/auth/seed  — idempotent, only creates if no admin exists
+// POST /api/auth/seed   idempotent, only creates if no admin exists
 export const seedAdmin = asyncHandler(async (req, res) => {
   const exists = await Admin.findOne({});
   if (exists) return res.status(400).json({ message: 'Admin already exists' });

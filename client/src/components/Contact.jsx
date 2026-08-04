@@ -24,7 +24,7 @@ export default function Contact() {
     setLoading(true);
     try {
       await contactApi.send(form);
-      toast.success("Message sent — I'll reply within 24h");
+      toast.success("Message sent  I'll reply within 24h");
       setForm(INITIAL);
     } catch (err) {
       toast.error(err.response?.data?.message || 'Something went wrong');

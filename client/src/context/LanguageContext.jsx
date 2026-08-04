@@ -7,7 +7,7 @@ const dict = {
       available: 'available for hire',
       roleTop: 'Full‑Stack', roleMid: 'Engineer', roleEnd: '& ML Builder',
       tagline: 'FULL-STACK · ML SYSTEMS · REMOTE',
-      desc: 'I ship production systems — from real-time aerospace inspection at Airbus Atlantic to B2B commerce portals. Architecture to deployment, end to end.',
+      desc: 'I ship production systems  from real-time aerospace inspection at Airbus Atlantic to B2B commerce portals. Architecture to deployment, end to end.',
       ctaContact: 'get in touch', ctaProjects: 'see my work →', scroll: 'scroll',
       stat1: 'at Airbus Atlantic', stat2: 'ML detection accuracy', stat3: 'real-time inference',
     },
@@ -45,7 +45,7 @@ fr: {
     roleMid: 'Full-Stack',
     roleEnd: '& IA',
     tagline: 'FULL-STACK · SYSTÈMES IA · TÉLÉTRAVAIL',
-    desc: "Je conçois et déploie des systèmes en production — de l’inspection aéronautique en temps réel chez Airbus Atlantic aux plateformes B2B. De l’architecture au déploiement, de bout en bout.",
+    desc: "Je conçois et déploie des systèmes en production  de l’inspection aéronautique en temps réel chez Airbus Atlantic aux plateformes B2B. De l’architecture au déploiement, de bout en bout.",
     ctaContact: 'me contacter',
     ctaProjects: 'voir mes projets →',
     scroll: 'défiler',
@@ -63,7 +63,7 @@ fr: {
   experience: {
     tag: 'expérience',
     heading: 'Expérience',
-    sub: "Stages et missions freelance depuis 2023 — développement Full-Stack, intelligence artificielle et ingénierie industrielle.",
+    sub: "Stages et missions freelance depuis 2023  développement Full-Stack, intelligence artificielle et ingénierie industrielle.",
   },
   projects: {
     tag: 'projets',

@@ -8,7 +8,7 @@ export const submitContact = asyncHandler(async (req, res) => {
 
   const msg = await Message.create({ name, email, subject, body });
 
-  // Fire-and-forget email — don't let SMTP failure block the response
+  // Fire-and-forget email  don't let SMTP failure block the response
   sendContactEmail({ name, email, subject, body }).catch(err =>
     console.error('Mail send failed:', err.message)
   );

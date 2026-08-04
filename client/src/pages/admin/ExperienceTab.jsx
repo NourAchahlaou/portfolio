@@ -34,7 +34,7 @@ export default function ExperienceTab() {
           <Field label="location"><Input value={form.location} onChange={setField('location')} placeholder="Remote / Tunis, Tunisia" /></Field>
           <Field label="location (français)"><Input value={form.location_fr} onChange={setField('location_fr')} placeholder="Télétravail / Tunis, Tunisie" /></Field>
           <Field label="bullet points (one per line)"><Textarea value={form.bullets} onChange={setField('bullets')} placeholder={"Shipped X feature...\nReduced latency by Y%..."} rows={4} /></Field>
-          <Field label="bullet points — français (one per line)"><Textarea value={form.bullets_fr} onChange={setField('bullets_fr')} placeholder={"Déploiement de la fonctionnalité X...\nRéduction de la latence de Y%..."} rows={4} /></Field>
+          <Field label="bullet points  français (one per line)"><Textarea value={form.bullets_fr} onChange={setField('bullets_fr')} placeholder={"Déploiement de la fonctionnalité X...\nRéduction de la latence de Y%..."} rows={4} /></Field>
           <Field label="tech (comma-separated)"><Input value={form.tech} onChange={setField('tech')} placeholder="React, FastAPI, Docker…" /></Field>
         </>
       )}

@@ -1,8 +1,8 @@
 export const SEED_EXPERIENCE = [
   {
     company: 'AIRBUS ATLANTIC', order: 0,
-    role: 'Software Engineer Intern — Full Stack & ML',
-    role_fr: 'Ingénieur logiciel stagiaire — Full-Stack & IA',
+    role: 'Software Engineer Intern  Full Stack & ML',
+    role_fr: 'Ingénieur logiciel stagiaire  Full-Stack & IA',
     period: '2024/05 – 2024/08 | 2025/01 – 2025/08',
     location: 'Remote',
     location_fr: 'Télétravail',
@@ -22,8 +22,8 @@ export const SEED_EXPERIENCE = [
   },
   {
     company: 'KAIROUAN ROSE', order: 1,
-    role: 'Full-Stack Engineer — Client Portal & Admin Backend (Freelance)',
-    role_fr: 'Ingénieur Full-Stack — Portail client & back-office (Freelance)',
+    role: 'Full-Stack Engineer  Client Portal & Admin Backend (Freelance)',
+    role_fr: 'Ingénieur Full-Stack  Portail client & back-office (Freelance)',
     period: '2026/03 – 2026/04',
     location: 'Remote',
     location_fr: 'Télétravail',
@@ -43,8 +43,8 @@ export const SEED_EXPERIENCE = [
   },
   {
     company: 'AMEN BANK', order: 2,
-    role: 'Full-Stack Intern — Secure Money Transfer System',
-    role_fr: 'Stagiaire Full-Stack — Système sécurisé de transfert d\u2019argent',
+    role: 'Full-Stack Intern  Secure Money Transfer System',
+    role_fr: 'Stagiaire Full-Stack  Système sécurisé de transfert d\u2019argent',
     period: '2023/07 – 2023/09',
     location: 'Tunis, Tunisia',
     location_fr: 'Tunis, Tunisie',
@@ -62,8 +62,8 @@ export const SEED_EXPERIENCE = [
 
 export const SEED_PROJECTS = [
   {
-    title: 'ELDSYNC — Elderly Care Platform', order: 0, featured: true,
-    title_fr: 'ELDSYNC — Plateforme de soins pour personnes âgées',
+    title: 'ELDSYNC  Elderly Care Platform', order: 0, featured: true,
+    title_fr: 'ELDSYNC  Plateforme de soins pour personnes âgées',
     description: 'Web platform for elderly care featuring health tracking, teleconsultation, and real-time messaging and video communication via WebSocket and WebRTC.',
     description_fr: "Plateforme web pour le suivi des personnes âgées : suivi de santé, téléconsultation, messagerie et communication vidéo en temps réel via WebSocket et WebRTC.",
     tech: ['Spring Boot', 'Angular', 'Docker', 'MongoDB', 'MySQL', 'WebSocket', 'WebRTC', 'Flask'],

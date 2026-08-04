@@ -43,7 +43,7 @@ export function LoadingRows({ count = 3 }) {
 }
 
 // Empty / error fallback
-export function EmptyState({ message = '// no data — seed from admin panel' }) {
+export function EmptyState({ message = '// no data  seed from admin panel' }) {
   return (
     <p style={{ fontFamily: 'var(--mono)', fontSize: '0.8rem', color: 'var(--txt3)', padding: '2rem 0' }}>
       {message}

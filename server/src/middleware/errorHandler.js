@@ -4,7 +4,7 @@ export const asyncHandler = (fn) => (req, res, next) =>
 
 // 404 handler
 export const notFound = (req, res, next) => {
-  const err = new Error(`Not Found — ${req.originalUrl}`);
+  const err = new Error(`Not Found  ${req.originalUrl}`);
   err.statusCode = 404;
   next(err);
 };
