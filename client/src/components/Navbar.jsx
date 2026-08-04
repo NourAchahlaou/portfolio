@@ -60,6 +60,21 @@ export default function Navbar() {
             {' / '}
             <span style={{ opacity: lang === 'fr' ? 1 : 0.4, fontWeight: lang === 'fr' ? 600 : 400 }}>FR</span>
           </button>
+
+          <a
+            href={lang === 'fr' ? '/cv-fr.pdf' : '/cv-en.pdf'}
+            download
+            style={{
+              marginLeft: '0.5rem', fontFamily: 'var(--mono)', fontSize: '0.65rem',
+              color: 'var(--bg)', background: 'var(--accent)', border: '1px solid var(--accent)',
+              borderRadius: 3, padding: '0.3rem 0.65rem', cursor: 'pointer', letterSpacing: '0.03em',
+              textDecoration: 'none', transition: 'opacity 0.15s',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.opacity = 0.85; }}
+            onMouseLeave={e => { e.currentTarget.style.opacity = 1; }}
+          >
+            ↓ {t.nav.cv}
+          </a>
         </nav>
       </div>
     </motion.header>

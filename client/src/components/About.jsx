@@ -52,7 +52,7 @@ export default function About() {
       <div className="container">
         <SectionHeader tag={t.about.tag} heading={t.about.heading} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '3.5rem', alignItems: 'center' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '3.5rem', alignItems: 'center', justifyItems: 'center' }}>
 
           {/* Photo + animated backdrop */}
           <motion.div
@@ -113,7 +113,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            style={{ maxWidth: 560 }}
+            style={{ maxWidth: 560, textAlign: 'center' }}
           >
             <p style={{ color: 'var(--txt2)', lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '1.25rem' }}>
               {t.about.p1}

@@ -2,7 +2,7 @@ import { portfolioApi } from '../../api/index.js';
 import CrudTab from './CrudTab.jsx';
 import { Field, Input, Textarea, Checkbox } from './FormFields.jsx';
 
-const EMPTY = { title: '', description: '', tech: '', github: '', live: '', image: '', video: '', featured: false };
+const EMPTY = { title: '', title_fr: '', description: '', description_fr: '', tech: '', github: '', live: '', image: '', video: '', featured: false };
 
 export default function ProjectsTab() {
   return (
@@ -24,7 +24,9 @@ export default function ProjectsTab() {
       renderForm={({ form, setField }) => (
         <>
           <Field label="title *"><Input value={form.title} onChange={setField('title')} placeholder="Project title" /></Field>
+          <Field label="title (français)"><Input value={form.title_fr} onChange={setField('title_fr')} placeholder="Titre du projet" /></Field>
           <Field label="description *"><Textarea value={form.description} onChange={setField('description')} placeholder="What this project does" rows={2} /></Field>
+          <Field label="description (français)"><Textarea value={form.description_fr} onChange={setField('description_fr')} placeholder="Ce que fait ce projet" rows={2} /></Field>
           <Field label="tech (comma-separated)"><Input value={form.tech} onChange={setField('tech')} placeholder="React, Node.js, Docker…" /></Field>
           <Field label="github url"><Input value={form.github} onChange={setField('github')} placeholder="https://github.com/…" /></Field>
           <Field label="live url"><Input value={form.live} onChange={setField('live')} placeholder="https://…" /></Field>

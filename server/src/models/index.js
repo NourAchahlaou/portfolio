@@ -7,8 +7,10 @@ export const Admin = model('Admin', new Schema({
 }, { timestamps: true }));
 
 export const Project = model('Project', new Schema({
-  title:       { type: String, required: true, trim: true, maxlength: 120 },
-  description: { type: String, required: true, maxlength: 1000 },
+  title:          { type: String, required: true, trim: true, maxlength: 120 },
+  title_fr:       { type: String, trim: true, maxlength: 120 },
+  description:    { type: String, required: true, maxlength: 1000 },
+  description_fr: { type: String, maxlength: 1000 },
   tech:        [{ type: String, trim: true }],
   github:      { type: String, trim: true },
   live:        { type: String, trim: true },
@@ -19,13 +21,16 @@ export const Project = model('Project', new Schema({
 }, { timestamps: true }));
 
 export const Experience = model('Experience', new Schema({
-  company:  { type: String, required: true, trim: true, maxlength: 100 },
-  role:     { type: String, required: true, trim: true, maxlength: 150 },
-  period:   { type: String, required: true, trim: true },
-  location: { type: String, trim: true },
-  bullets:  [{ type: String, maxlength: 500 }],
-  tech:     [{ type: String, trim: true }],
-  order:    { type: Number, default: 0 },
+  company:     { type: String, required: true, trim: true, maxlength: 100 },
+  role:        { type: String, required: true, trim: true, maxlength: 150 },
+  role_fr:     { type: String, trim: true, maxlength: 150 },
+  period:      { type: String, required: true, trim: true },
+  location:    { type: String, trim: true },
+  location_fr: { type: String, trim: true },
+  bullets:     [{ type: String, maxlength: 500 }],
+  bullets_fr:  [{ type: String, maxlength: 500 }],
+  tech:        [{ type: String, trim: true }],
+  order:       { type: Number, default: 0 },
 }, { timestamps: true }));
 
 export const Skill = model('Skill', new Schema({

@@ -33,7 +33,7 @@ function ProjectMedia({ image, video, title }) {
 }
 
 export default function Projects() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { data, loading, error } = useAsync(() => portfolioApi.getProjects().then(r => r.data));
   const [filter, setFilter] = useState('all');
 
@@ -69,7 +69,10 @@ export default function Projects() {
 
         {!loading && shown.length > 0 && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1px', background: 'var(--border)' }}>
-            {shown.map((proj, i) => (
+            {shown.map((proj, i) => {
+              const title = lang === 'fr' && proj.title_fr ? proj.title_fr : proj.title;
+              const description = lang === 'fr' && proj.description_fr ? proj.description_fr : proj.description;
+              return (
               <motion.article key={proj._id}
                 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
@@ -77,7 +80,7 @@ export default function Projects() {
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--surface)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'var(--bg2)'}
               >
-                <ProjectMedia image={proj.image} video={proj.video} title={proj.title} />
+                <ProjectMedia image={proj.image} video={proj.video} title={title} />
 
                 <div style={{ padding: '2rem', position: 'relative' }}>
                   {/* Watermark index */}
@@ -88,10 +91,10 @@ export default function Projects() {
                   {proj.featured && <span className="chip chip-accent" style={{ marginBottom: '1rem', display: 'inline-block' }}>featured</span>}
 
                   <h3 style={{ fontFamily: 'var(--sans)', fontSize: '1rem', fontWeight: 500, color: 'var(--txt)', marginBottom: '0.75rem', lineHeight: 1.3 }}>
-                    {proj.title}
+                    {title}
                   </h3>
                   <p style={{ color: 'var(--txt2)', fontSize: '0.875rem', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                    {proj.description}
+                    {description}
                   </p>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '1.5rem' }}>
                     {proj.tech?.slice(0, 5).map(t => <span key={t} className="chip">{t}</span>)}
@@ -115,7 +118,8 @@ export default function Projects() {
                   </div>
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

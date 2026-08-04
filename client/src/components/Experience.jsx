@@ -8,12 +8,15 @@ import { SectionHeader, LoadingRows, EmptyState } from './UI.jsx';
 const COLORS = ['var(--accent)', 'var(--accent3)', 'var(--accent4)', 'var(--accent2)'];
 
 export default function Experience() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const { data, loading, error } = useAsync(() => portfolioApi.getExperience().then(r => r.data));
   const [active, setActive] = useState(0);
 
   const items   = data || [];
   const current = items[active];
+  const role     = current && (lang === 'fr' && current.role_fr ? current.role_fr : current.role);
+  const location = current && (lang === 'fr' && current.location_fr ? current.location_fr : current.location);
+  const bullets  = current && (lang === 'fr' && current.bullets_fr?.length ? current.bullets_fr : current.bullets);
 
   return (
     <section id="experience" className="section">
@@ -57,7 +60,7 @@ export default function Experience() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <h3 style={{ fontFamily: 'var(--sans)', fontSize: '1.1rem', fontWeight: 500, color: 'var(--txt)' }}>
-                    {current.role}
+                    {role}
                   </h3>
                   <span style={{ fontFamily: 'var(--mono)', fontSize: '0.62rem', color: 'var(--txt3)', padding: '0.3rem 0.6rem', border: '1px solid var(--border)', borderRadius: 2 }}>
                     {current.period}
@@ -66,11 +69,11 @@ export default function Experience() {
 
                 <p style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', color: COLORS[active % 4], marginBottom: '1.75rem' }}>
                   {current.company}
-                  {current.location && <span style={{ color: 'var(--txt3)' }}> · {current.location}</span>}
+                  {location && <span style={{ color: 'var(--txt3)' }}> · {location}</span>}
                 </p>
 
                 <ul style={{ listStyle: 'none', marginBottom: '1.75rem' }}>
-                  {current.bullets?.map((b, j) => (
+                  {bullets?.map((b, j) => (
                     <motion.li key={j}
                       initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: j * 0.06 }}
                       style={{ display: 'flex', gap: '0.75rem', marginBottom: '0.75rem', alignItems: 'flex-start' }}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { Clock, MapPin, Sparkles } from 'lucide-react';
 import { contactApi } from '../api/index.js';
 import { SectionHeader } from './UI.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
@@ -57,12 +58,27 @@ export default function Contact() {
             bottom: '-15%', left: '-10%', pointerEvents: 'none',
           }} />
 
-          <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '2rem', alignItems: 'start' }}>
+          <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '2rem', alignItems: 'center' }}>
 
             {/* Info card */}
             <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
               style={{ background: 'var(--surface)', border: '1px solid var(--border-hi)', borderRadius: 6, padding: '1.75rem', boxShadow: '0 20px 50px -20px rgba(0,0,0,0.5)' }}
             >
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem', marginBottom: '1.75rem' }}>
+                {[
+                  { Icon: Clock,    label: t.contact.badge1 },
+
+                ].map(({ Icon, label }) => (
+                  <div key={label} style={{
+                    display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '0.4rem',
+                    padding: '0.75rem 0.4rem', border: '1px solid var(--border)', borderRadius: 4, background: 'var(--bg2)',
+                  }}>
+                    <Icon size={16} color="var(--accent)" />
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: '0.6rem', color: 'var(--txt2)', lineHeight: 1.4 }}>{label}</span>
+                  </div>
+                ))}
+              </div>
+
               {[
                 { label: 'email',    value: 'achahlaou.nour@gmail.com',             href: 'mailto:achahlaou.nour@gmail.com' },
                 { label: 'phone',    value: '+216 28 698 666',                        href: 'tel:+21628698666' },
