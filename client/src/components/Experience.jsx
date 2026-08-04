@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioApi } from '../api/index.js';
@@ -7,6 +8,7 @@ import { SectionHeader, LoadingRows, EmptyState } from './UI.jsx';
 const COLORS = ['var(--accent)', 'var(--accent3)', 'var(--accent4)', 'var(--accent2)'];
 
 export default function Experience() {
+  const { t } = useLanguage();
   const { data, loading, error } = useAsync(() => portfolioApi.getExperience().then(r => r.data));
   const [active, setActive] = useState(0);
 
@@ -16,7 +18,7 @@ export default function Experience() {
   return (
     <section id="experience" className="section">
       <div className="container">
-        <SectionHeader tag="experience" heading="Experience" sub="Internships and freelance work since 2023 — full-stack, ML, and a bit of embedded/industrial engineering." />
+        <SectionHeader tag={t.experience.tag} heading={t.experience.heading} sub={t.experience.sub} />
 
         {loading && <LoadingRows count={3} />}
         {error   && <EmptyState message={`// error: ${error}`} />}

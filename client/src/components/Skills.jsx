@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { motion } from 'framer-motion';
 import { portfolioApi } from '../api/index.js';
 import { useAsync } from '../hooks/useAsync.js';
@@ -26,6 +27,7 @@ function Marquee({ items }) {
 }
 
 export default function Skills() {
+  const { t } = useLanguage();
   const { data, loading, error } = useAsync(() => portfolioApi.getSkills().then(r => r.data));
   const skills   = data || [];
   const allItems = skills.flatMap(s => s.items || []);
@@ -33,7 +35,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section">
       <div className="container">
-        <SectionHeader tag="tech arsenal" heading="What I *work with*" accentColor="var(--accent4)" />
+        <SectionHeader tag={t.skills.tag} heading={t.skills.heading} accentColor="var(--accent4)" />
 
         {loading && <LoadingRows count={3} />}
         {error   && <EmptyState message={`// error: ${error}`} />}

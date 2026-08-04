@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider }    from './context/AuthContext.jsx';
+import { LanguageProvider } from './context/LanguageContext.jsx';
 import ProtectedRoute      from './components/ProtectedRoute.jsx';
 import Navbar              from './components/Navbar.jsx';
 import Home                from './pages/Home.jsx';
@@ -9,6 +10,7 @@ import Dashboard           from './pages/admin/Dashboard.jsx';
 
 export default function App() {
   return (
+    <LanguageProvider>
     <AuthProvider>
       <BrowserRouter>
         <Toaster
@@ -34,5 +36,6 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+    </LanguageProvider>
   );
 }

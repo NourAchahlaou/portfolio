@@ -1,17 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
-const LINKS = [
-  { href: '#about',      label: 'about',      n: '01' },
-  { href: '#experience', label: 'experience', n: '02' },
-  { href: '#projects',   label: 'projects',   n: '03' },
-  { href: '#skills',     label: 'skills',     n: '04' },
-  { href: '#contact',    label: 'contact',    n: '05' },
-];
+const HREFS = ['about', 'experience', 'projects', 'skills', 'contact'];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const { lang, toggle, t } = useLanguage();
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 30);
@@ -39,19 +34,32 @@ export default function Navbar() {
         </a>
 
         <nav style={{ display: 'flex', gap: '0.25rem', alignItems: 'center' }}>
-          {LINKS.map(l => (
-            <a key={l.href} href={l.href}
+          {HREFS.map((key, i) => (
+            <a key={key} href={`#${key}`}
               style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--txt2)', textDecoration: 'none', padding: '0.4rem 0.7rem', borderRadius: 2, transition: 'color 0.15s, background 0.15s' }}
               onMouseEnter={e => { e.currentTarget.style.color = 'var(--accent)'; e.currentTarget.style.background = 'rgba(232,255,110,0.06)'; }}
               onMouseLeave={e => { e.currentTarget.style.color = 'var(--txt2)';   e.currentTarget.style.background = 'transparent'; }}
             >
-              <span style={{ color: 'var(--txt3)', fontSize: '0.62rem' }}>{l.n}.</span> {l.label}
+              <span style={{ color: 'var(--txt3)', fontSize: '0.62rem' }}>0{i + 1}.</span> {t.nav[key]}
             </a>
           ))}
-          <Link to="/admin"
-            className="btn"
-            style={{ marginLeft: '0.5rem', fontSize: '0.65rem', padding: '0.35rem 0.75rem' }}
-          >admin</Link>
+
+          <button
+            onClick={toggle}
+            aria-label="toggle language"
+            style={{
+              marginLeft: '0.75rem', fontFamily: 'var(--mono)', fontSize: '0.65rem',
+              color: 'var(--txt2)', background: 'transparent', border: '1px solid var(--border)',
+              borderRadius: 3, padding: '0.3rem 0.55rem', cursor: 'pointer', letterSpacing: '0.03em',
+              transition: 'color 0.15s, border-color 0.15s',
+            }}
+            onMouseEnter={e => { e.currentTarget.style.color = 'var(--accent)'; e.currentTarget.style.borderColor = 'var(--accent)'; }}
+            onMouseLeave={e => { e.currentTarget.style.color = 'var(--txt2)'; e.currentTarget.style.borderColor = 'var(--border)'; }}
+          >
+            <span style={{ opacity: lang === 'en' ? 1 : 0.4, fontWeight: lang === 'en' ? 600 : 400 }}>EN</span>
+            {' / '}
+            <span style={{ opacity: lang === 'fr' ? 1 : 0.4, fontWeight: lang === 'fr' ? 600 : 400 }}>FR</span>
+          </button>
         </nav>
       </div>
     </motion.header>

@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTypewriter } from '../hooks/useTypewriter.js';
 import { TrafficLights } from './UI.jsx';
+import { useLanguage } from '../context/LanguageContext.jsx';
 
 const LINES = [
   { text: 'const engineer = {',                         cls: 'syn-kw'   },
@@ -43,9 +45,26 @@ const fadeUp = (delay = 0) => ({
 
 export default function Hero() {
   const { displayed, done } = useTypewriter(LINES);
+  const { t } = useLanguage();
+  const [glow, setGlow] = useState({ x: 0, y: 0, active: false });
 
   return (
-    <section id="hero" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 80, paddingBottom: 40, position: 'relative', overflow: 'hidden' }}>
+    <section id="hero"
+      onMouseMove={e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setGlow({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });
+      }}
+      onMouseLeave={() => setGlow(g => ({ ...g, active: false }))}
+      style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 80, paddingBottom: 40, position: 'relative', overflow: 'hidden' }}>
+
+      {/* Cursor-follow glow */}
+      <div style={{
+        position: 'absolute', left: glow.x - 220, top: glow.y - 220, width: 440, height: 440,
+        borderRadius: '50%', pointerEvents: 'none', zIndex: 0,
+        background: 'radial-gradient(circle, rgba(232,255,110,0.05) 0%, transparent 70%)',
+        opacity: glow.active ? 1 : 0, transition: 'opacity 0.4s ease',
+        transform: 'translate3d(0,0,0)',
+      }} />
 
       {/* Grid bg */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none',
@@ -65,37 +84,36 @@ export default function Hero() {
           {/* Left — editorial */}
           <div>
             <motion.p {...fadeUp(0.1)} style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--txt3)', letterSpacing: '0.2em', marginBottom: '1.5rem' }}>
-              AVAILABLE FOR HIRE · 2026
+              {t.hero.available.toUpperCase()} · 2026
             </motion.p>
 
             <motion.h1 {...fadeUp(0.2)} style={{ fontFamily: 'var(--serif)', fontWeight: 400, fontSize: 'clamp(3rem, 6vw, 5rem)', lineHeight: 1.05, letterSpacing: '-0.02em', marginBottom: '1.5rem' }}>
-              Full&#8209;Stack<br />
-              <em style={{ color: 'var(--accent)', fontStyle: 'italic' }}>Engineer</em><br />
-              &amp; ML Builder
+              {t.hero.roleTop}<br />
+              <em style={{ color: 'var(--accent)', fontStyle: 'italic' }}>{t.hero.roleMid}</em><br />
+              {t.hero.roleEnd}
             </motion.h1>
 
             <motion.div {...fadeUp(0.3)} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
               <div style={{ width: 24, height: 1, background: 'var(--accent)', flexShrink: 0 }} />
               <p style={{ fontFamily: 'var(--mono)', fontSize: '0.72rem', color: 'var(--txt3)', letterSpacing: '0.08em' }}>
-                FULL-STACK · ML SYSTEMS · REMOTE
+                {t.hero.tagline}
               </p>
             </motion.div>
 
             <motion.p {...fadeUp(0.35)} style={{ color: 'var(--txt2)', lineHeight: 1.8, maxWidth: 400, marginBottom: '2.5rem', fontSize: '0.95rem' }}>
-              I ship production systems — from real-time aerospace inspection at Airbus Atlantic
-              to B2B commerce portals. Architecture to deployment, end to end.
+              {t.hero.desc}
             </motion.p>
 
             <motion.div {...fadeUp(0.45)} style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '3.5rem' }}>
-              <a href="#contact" className="btn btn-primary">get in touch</a>
-              <a href="#projects" className="btn">see my work →</a>
+              <a href="#contact" className="btn btn-primary">{t.hero.ctaContact}</a>
+              <a href="#projects" className="btn">{t.hero.ctaProjects}</a>
             </motion.div>
 
             <motion.div {...fadeUp(0.6)} style={{ display: 'flex', gap: '2rem' }}>
               {[
-                { n: '12mo', label: 'at Airbus Atlantic'  },
-                { n: '85%',  label: 'ML detection accuracy' },
-                { n: '30fps', label: 'real-time inference'   },
+                { n: '12mo', label: t.hero.stat1 },
+                { n: '85%',  label: t.hero.stat2 },
+                { n: '30fps', label: t.hero.stat3 },
               ].map(({ n, label }) => (
                 <div key={label}>
                   <p style={{ fontFamily: 'var(--mono)', fontSize: '1.3rem', color: 'var(--accent)', fontWeight: 500, lineHeight: 1 }}>{n}</p>
@@ -150,7 +168,7 @@ export default function Hero() {
         <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}
           style={{ width: 1, height: 36, background: 'linear-gradient(to bottom, var(--accent), transparent)' }}
         />
-        <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>scroll</span>
+        <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>{t.hero.scroll}</span>
       </motion.div>
     </section>
   );

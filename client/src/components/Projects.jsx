@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext.jsx';
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioApi } from '../api/index.js';
@@ -32,6 +33,7 @@ function ProjectMedia({ image, video, title }) {
 }
 
 export default function Projects() {
+  const { t } = useLanguage();
   const { data, loading, error } = useAsync(() => portfolioApi.getProjects().then(r => r.data));
   const [filter, setFilter] = useState('all');
 
@@ -42,7 +44,7 @@ export default function Projects() {
   return (
     <section id="projects" className="section">
       <div className="container">
-        <SectionHeader tag="selected work" heading="Things I've *built*" accentColor="var(--accent3)" />
+        <SectionHeader tag={t.projects.tag} heading={t.projects.heading} accentColor="var(--accent3)" />
 
         {!loading && items.length > 0 && (
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>

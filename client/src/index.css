@@ -118,9 +118,10 @@ body {
   gap: 0.5rem;
   line-height: 1;
 }
-.btn:hover              { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+.btn:hover              { background: var(--surface); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.btn                    { transition: transform 0.2s ease, background 0.15s, border-color 0.15s, color 0.15s; }
 .btn-primary            { background: var(--accent); color: #0e0e10; border-color: var(--accent); font-weight: 500; }
-.btn-primary:hover      { background: #d4eb55; border-color: #d4eb55; color: #0e0e10; }
+.btn-primary:hover      { background: #d4eb55; border-color: #d4eb55; color: #0e0e10; transform: translateY(-2px); }
 .btn-danger             { border-color: rgba(255,110,110,0.3); color: var(--accent2); }
 .btn-danger:hover       { background: rgba(255,110,110,0.08); }
 
