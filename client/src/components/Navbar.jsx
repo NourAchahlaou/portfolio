@@ -30,7 +30,7 @@ export default function Navbar() {
       <div className="container" style={{ height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <a href="#hero" style={{ textDecoration: 'none', display: 'flex', alignItems: 'baseline', gap: '0.2rem' }}>
           <span style={{ fontFamily: 'var(--mono)', fontSize: '0.7rem', color: 'var(--txt3)' }}>~/</span>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: '0.82rem', color: 'var(--accent)', fontWeight: 500 }}>nour</span>
+          <span style={{ fontFamily: 'var(--mono)', fontSize: '0.82rem', color: 'var(--accent)', fontWeight: 500 }}>Nour Achahlaou</span>
         </a>
 
         <nav style={{ display: 'flex', gap: '0.25rem', alignItems: 'center' }}>
