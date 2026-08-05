@@ -107,8 +107,11 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', closeHandModelForReal);
 }
 
-
-const SOURCE_URL = 'https://github.com/NourAchahlaou/portfolio';
+// ---- gesture tuning ----
+// TODO(nour): replace with the real path once this file lives at its final
+// location in your GitHub repo, e.g.
+// 'https://github.com/NourAchahlaou/<repo>/blob/main/v4/client/src/components/HandScrollControl.jsx'
+const SOURCE_URL = 'https://github.com/NourAchahlaou';
 
 const EXTEND_RATIO = 1.15;   // tip-to-wrist vs pip-to-wrist distance ratio to count a finger as "extended"
 const DEBOUNCE_FRAMES = 5;   // consecutive consistent frames needed before 'up'/'down' commits (avoids flicker)

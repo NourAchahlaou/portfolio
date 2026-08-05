@@ -111,7 +111,7 @@ Log in at `/admin` → click **seed from cv**  populates MongoDB from your CV.
 **2. Server  Render**
 - Push this repo to GitHub (with the fixed `.env.example`, and after rotating the exposed password).
 - On [render.com](https://render.com), New → Blueprint → connect the repo. Render will read `render.yaml` at the repo root and configure the service.
-- Fill in the `sync: false` env vars in the Render dashboard: `MONGO_URI` (from step 1), `CLIENT_URL` (your Vercel URL  add after step 3, then redeploy), `SMTP_*` and `CONTACT_TO` (for the contact form to email you).
+- Fill in the `sync: false` env vars in the Render dashboard: `MONGO_URI` (from step 1), `CLIENT_URL` (your Vercel URL  add after step 3, then redeploy), `RESEND_API_KEY` and `CONTACT_TO` (for the contact form to email you).
 - Deploy. Note the resulting URL, e.g. `https://portfolio-server-xxxx.onrender.com`.
 - Free-tier caveat: Render spins the service down after 15 min idle, so the first request after a quiet period takes ~30–50s to wake up. Fine for a portfolio; worth knowing before a recruiter hits it cold.
 

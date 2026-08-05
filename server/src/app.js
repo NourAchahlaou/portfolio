@@ -8,6 +8,11 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
+// Render (and most PaaS) sit behind a reverse proxy that sets X-Forwarded-For.
+// Without this, express-rate-limit can't trust that header and either throws
+// a validation error or ends up rate-limiting all visitors as one IP.
+app.set('trust proxy', 1);
+
 // ── Security & parsing ───────────────────────────────────────────────────────
 app.use(helmet());
 // CLIENT_URL can be a single origin or a comma-separated list
