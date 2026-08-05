@@ -65,9 +65,9 @@ fr: {
   about: {
     tag: 'à propos',
     heading: 'Qui suis-je ?',
-    p1: "Ingénieur en vision par ordinateur devenu développeur full-stack. J’ai entraîné des modèles YOLOv8 pour la chaîne de production d’Airbus Atlantic, avant de finir par gérer toute la stack autour \u2014 FastAPI, React, Docker, et le reste.",
+    p1: "Ingénieur en 'computer vision' devenu développeur full-stack. J’ai entraîné des modèles YOLOv8 pour la chaîne de production d’Airbus Atlantic, avant de finir par gérer toute la stack autour \u2014 FastAPI, React, Docker, et le reste.",
     p2: "Basé à Tunis, ouvert au télétravail.",
-    badge: 'vision par ordinateur',
+    badge: 'Ingénieur Full-Stack',
   },
   experience: {
     tag: 'expérience',
