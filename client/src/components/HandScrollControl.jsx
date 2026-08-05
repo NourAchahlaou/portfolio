@@ -200,7 +200,8 @@ export default function HandScrollControl() {
   }, []);
 
   // Show the "check this feature" hint once, a couple seconds after load, and
-  // auto-retire it after a while so it never becomes a permanent annoyance.
+  // keep it up until the visitor actually clicks the button (or we've already
+  // shown it once this session).
   useEffect(() => {
     if (!supported) return;
     let seen = false;
@@ -208,8 +209,7 @@ export default function HandScrollControl() {
     if (seen) return;
 
     const showTimer = setTimeout(() => { if (mountedRef.current) setShowHint(true); }, 2200);
-    const hideTimer = setTimeout(() => { if (mountedRef.current) setShowHint(false); }, 9500);
-    return () => { clearTimeout(showTimer); clearTimeout(hideTimer); };
+    return () => clearTimeout(showTimer);
   }, [supported]);
 
   const dismissHint = useCallback(() => {
@@ -510,7 +510,7 @@ export default function HandScrollControl() {
                   initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
                   transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
                 />
-                <path d="M35 33 L41 37.5 L34.5 39.5" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                <path d="M29.6 31.7 L40 36 L41.3 27.1" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
               </svg>
             </motion.div>
           )}
@@ -524,7 +524,7 @@ export default function HandScrollControl() {
           onBlur={() => setButtonHover(false)}
           whileTap={{ scale: 0.94 }}
           animate={showHint && !isOpen ? { scale: [1, 1.06, 1] } : { scale: 1 }}
-          transition={showHint && !isOpen ? { duration: 1.1, repeat: 2, ease: 'easeInOut' } : { duration: 0.15 }}
+          transition={showHint && !isOpen ? { duration: 1.1, repeat: Infinity, repeatDelay: 1.4, ease: 'easeInOut' } : { duration: 0.15 }}
           title={t.toggleTitle}
           aria-label={isOpen ? t.close : t.toggleTitle}
           style={{
