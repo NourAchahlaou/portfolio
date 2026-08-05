@@ -36,15 +36,15 @@ export default function Dashboard() {
   const activeColor = TABS.find(t => t.id === tab)?.color || 'var(--accent)';
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: 'var(--vh100)', background: 'var(--bg)', display: 'flex', flexDirection: 'column' }}>
 
       {/* Header */}
-      <header style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', padding: '0 2rem', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+      <header className="admin-header" style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', padding: '0.6rem 1.25rem', minHeight: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.6rem', flexShrink: 0 }}>
         <div>
           <span style={{ fontFamily: 'var(--mono)', fontSize: '0.62rem', color: 'var(--txt3)', marginRight: '0.75rem' }}>// admin</span>
           <span style={{ fontFamily: 'var(--mono)', fontSize: '0.8rem', color: activeColor, transition: 'color 0.2s' }}>portfolio cms</span>
         </div>
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <span style={{ fontFamily: 'var(--mono)', fontSize: '0.62rem', color: 'var(--txt3)', marginRight: '0.5rem' }}>{user?.username}</span>
           <button onClick={handleSeed} disabled={seeding} className="btn" style={{ fontSize: '0.65rem', padding: '0.35rem 0.9rem', borderColor: 'rgba(176,110,255,0.4)', color: 'var(--accent4)' }}>
             <Database size={12} /> {seeding ? 'seeding…' : 'seed from cv'}
@@ -57,12 +57,12 @@ export default function Dashboard() {
       </header>
 
       {/* Tab bar */}
-      <nav style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', display: 'flex', padding: '0 2rem' }}>
+      <nav style={{ background: 'var(--bg2)', borderBottom: '1px solid var(--border)', display: 'flex', padding: '0 1.25rem', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         {TABS.map(t => (
           <button key={t.id} onClick={() => setTab(t.id)}
             style={{
-              padding: '0.9rem 1.25rem', background: 'none', border: 'none', cursor: 'pointer',
-              fontFamily: 'var(--mono)', fontSize: '0.68rem', letterSpacing: '0.08em',
+              padding: '0.9rem 1.1rem', background: 'none', border: 'none', cursor: 'pointer',
+              fontFamily: 'var(--mono)', fontSize: '0.68rem', letterSpacing: '0.08em', whiteSpace: 'nowrap', flexShrink: 0,
               color: tab === t.id ? t.color : 'var(--txt3)',
               borderBottom: `2px solid ${tab === t.id ? t.color : 'transparent'}`,
               transition: 'all 0.15s',
@@ -72,7 +72,7 @@ export default function Dashboard() {
       </nav>
 
       {/* Content */}
-      <main style={{ flex: 1, overflow: 'auto', padding: '2rem' }}>
+      <main style={{ flex: 1, overflow: 'auto', padding: '1.5rem 1.25rem' }}>
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>

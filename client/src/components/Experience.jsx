@@ -28,10 +28,10 @@ export default function Experience() {
         {!loading && !error && items.length === 0 && <EmptyState />}
 
         {!loading && items.length > 0 && (
-          <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', border: '1px solid var(--border)', borderRadius: 4, overflow: 'hidden' }}>
+          <div className="exp-grid">
 
             {/* Sidebar */}
-            <div style={{ borderRight: '1px solid var(--border)', background: 'var(--bg2)' }}>
+            <div className="exp-sidebar">
               {items.map((item, i) => (
                 <button key={item._id} onClick={() => setActive(i)}
                   style={{
@@ -55,8 +55,8 @@ export default function Experience() {
             {/* Panel */}
             {current && (
               <motion.div key={current._id}
+                className="exp-panel"
                 initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.22 }}
-                style={{ padding: '2rem 2.5rem', background: 'var(--surface)' }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
                   <h3 style={{ fontFamily: 'var(--sans)', fontSize: '1.1rem', fontWeight: 500, color: 'var(--txt)' }}>

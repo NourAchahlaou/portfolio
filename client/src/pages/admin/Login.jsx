@@ -28,8 +28,8 @@ export default function Login() {
 
   return (
     <div style={{
-      minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
-      background: 'var(--bg)',
+      minHeight: 'var(--vh100)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'var(--bg)', padding: '1.25rem',
       backgroundImage: 'linear-gradient(rgba(232,255,110,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(232,255,110,0.025) 1px,transparent 1px)',
       backgroundSize: '60px 60px',
     }}>

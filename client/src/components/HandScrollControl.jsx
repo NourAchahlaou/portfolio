@@ -159,6 +159,12 @@ function gestureToTargetSpeed(gesture) {
   return 0;
 }
 
+// Discoverability nudge: a lot of visitors never notice the small pill button
+// tucked in the corner, so we point a handwritten-style arrow at it the first
+// time the section becomes visible. It shows once per browser session, and
+// disappears for good as soon as the visitor clicks the button or dismisses it.
+const HINT_KEY = 'hsc-hint-seen';
+
 export default function HandScrollControl() {
   const { lang } = useLanguage();
   const t = TEXT[lang] || TEXT.en;
@@ -167,6 +173,7 @@ export default function HandScrollControl() {
   const [status, setStatus] = useState('idle'); // idle | requesting | loading | active | denied | error
   const [gesture, setGesture] = useState('stop'); // 'up' | 'down' | 'stop' - for the UI indicator only
   const [buttonHover, setButtonHover] = useState(false); // collapsed button: icon-only, expands label on hover
+  const [showHint, setShowHint] = useState(false);
 
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -190,6 +197,24 @@ export default function HandScrollControl() {
     setSupported(!noCamera && !tooSmallOrTouch);
     mountedRef.current = true;
     return () => { mountedRef.current = false; };
+  }, []);
+
+  // Show the "check this feature" hint once, a couple seconds after load, and
+  // auto-retire it after a while so it never becomes a permanent annoyance.
+  useEffect(() => {
+    if (!supported) return;
+    let seen = false;
+    try { seen = sessionStorage.getItem(HINT_KEY) === '1'; } catch { /* private mode etc */ }
+    if (seen) return;
+
+    const showTimer = setTimeout(() => { if (mountedRef.current) setShowHint(true); }, 2200);
+    const hideTimer = setTimeout(() => { if (mountedRef.current) setShowHint(false); }, 9500);
+    return () => { clearTimeout(showTimer); clearTimeout(hideTimer); };
+  }, [supported]);
+
+  const dismissHint = useCallback(() => {
+    setShowHint(false);
+    try { sessionStorage.setItem(HINT_KEY, '1'); } catch { /* noop */ }
   }, []);
 
   // quietly warm the model up in the background, well before the visitor ever clicks
@@ -466,37 +491,65 @@ export default function HandScrollControl() {
         )}
       </AnimatePresence>
 
-      <motion.button
-        onClick={isOpen ? stop : start}
-        onMouseEnter={() => setButtonHover(true)}
-        onMouseLeave={() => setButtonHover(false)}
-        onFocus={() => setButtonHover(true)}
-        onBlur={() => setButtonHover(false)}
-        whileTap={{ scale: 0.94 }}
-        title={t.toggleTitle}
-        aria-label={isOpen ? t.close : t.toggleTitle}
-        style={{
-          display: 'flex', alignItems: 'center', gap: isOpen || buttonHover ? '0.5rem' : 0,
-          padding: isOpen || buttonHover ? '0.6rem 0.9rem' : '0.6rem',
-          borderRadius: 999,
-          background: isOpen ? 'var(--surface)' : 'var(--accent)',
-          color: isOpen ? 'var(--txt)' : '#0e0e10',
-          border: isOpen ? '1px solid var(--border-hi)' : 'none',
-          fontFamily: 'var(--mono)', fontSize: '0.7rem', fontWeight: 600,
-          cursor: 'pointer', boxShadow: '0 6px 16px rgba(0,0,0,0.25)',
-          overflow: 'hidden', transition: 'padding 0.15s ease, gap 0.15s ease',
-        }}
-      >
-        {isOpen ? <X size={14} /> : <Hand size={14} />}
-        <span style={{
-          display: 'inline-block', whiteSpace: 'nowrap',
-          maxWidth: (isOpen || buttonHover) ? 160 : 0,
-          opacity: (isOpen || buttonHover) ? 1 : 0,
-          transition: 'max-width 0.15s ease, opacity 0.1s ease',
-        }}>
-          {isOpen ? t.close : t.open}
-        </span>
-      </motion.button>
+      <div style={{ position: 'relative' }}>
+        <AnimatePresence>
+          {showHint && !isOpen && (
+            <motion.div
+              className="hsc-hint"
+              initial={{ opacity: 0, y: 6, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.9 }}
+              transition={{ duration: 0.3, ease: 'easeOut' }}
+              aria-hidden="true"
+            >
+              <span className="hsc-hint-text">{t.hintPoke}</span>
+              <svg className="hsc-hint-arrow" width="46" height="40" viewBox="0 0 46 40" fill="none">
+                <motion.path
+                  d="M4 3 C 2 16, 14 22, 22 24 S 38 30, 40 36"
+                  stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" fill="none"
+                  initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+                />
+                <path d="M35 33 L41 37.5 L34.5 39.5" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              </svg>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <motion.button
+          onClick={() => { dismissHint(); (isOpen ? stop : start)(); }}
+          onMouseEnter={() => setButtonHover(true)}
+          onMouseLeave={() => setButtonHover(false)}
+          onFocus={() => setButtonHover(true)}
+          onBlur={() => setButtonHover(false)}
+          whileTap={{ scale: 0.94 }}
+          animate={showHint && !isOpen ? { scale: [1, 1.06, 1] } : { scale: 1 }}
+          transition={showHint && !isOpen ? { duration: 1.1, repeat: 2, ease: 'easeInOut' } : { duration: 0.15 }}
+          title={t.toggleTitle}
+          aria-label={isOpen ? t.close : t.toggleTitle}
+          style={{
+            display: 'flex', alignItems: 'center', gap: isOpen || buttonHover ? '0.5rem' : 0,
+            padding: isOpen || buttonHover ? '0.6rem 0.9rem' : '0.6rem',
+            borderRadius: 999,
+            background: isOpen ? 'var(--surface)' : 'var(--accent)',
+            color: isOpen ? 'var(--txt)' : '#0e0e10',
+            border: isOpen ? '1px solid var(--border-hi)' : 'none',
+            fontFamily: 'var(--mono)', fontSize: '0.7rem', fontWeight: 600,
+            cursor: 'pointer', boxShadow: '0 6px 16px rgba(0,0,0,0.25)',
+            overflow: 'hidden', transition: 'padding 0.15s ease, gap 0.15s ease',
+          }}
+        >
+          {isOpen ? <X size={14} /> : <Hand size={14} />}
+          <span style={{
+            display: 'inline-block', whiteSpace: 'nowrap',
+            maxWidth: (isOpen || buttonHover) ? 160 : 0,
+            opacity: (isOpen || buttonHover) ? 1 : 0,
+            transition: 'max-width 0.15s ease, opacity 0.1s ease',
+          }}>
+            {isOpen ? t.close : t.open}
+          </span>
+        </motion.button>
+      </div>
 
       <style>{`.spin { animation: hsc-spin 1s linear infinite; } @keyframes hsc-spin { to { transform: rotate(360deg); } }`}</style>
     </div>
@@ -521,6 +574,7 @@ const HAND_CONNECTIONS = [
 
 const TEXT = {
   en: {
+    hintPoke: 'try this!',
     open: 'hand scroll (optional)',
     close: 'close',
     toggleTitle: 'Optional demo: scroll with your hand via webcam',
@@ -536,6 +590,7 @@ const TEXT = {
     gestureStop: 'not scrolling',
   },
   fr: {
+    hintPoke: 'essaie ça !',
     open: 'défilement main (optionnel)',
     close: 'fermer',
     toggleTitle: 'Démo optionnelle : défiler avec la main via la webcam',

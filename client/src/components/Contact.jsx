@@ -51,6 +51,7 @@ export default function Contact() {
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none',
             backgroundImage: 'linear-gradient(rgba(232,255,110,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,255,110,0.03) 1px,transparent 1px)',
             backgroundSize: '48px 48px',
+            WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 30% 30%, black, transparent)',
             maskImage: 'radial-gradient(ellipse 80% 80% at 30% 30%, black, transparent)',
           }} />
           <div style={{ position: 'absolute', width: 420, height: 420, borderRadius: '50%',
@@ -58,7 +59,7 @@ export default function Contact() {
             bottom: '-15%', left: '-10%', pointerEvents: 'none',
           }} />
 
-          <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '2rem', alignItems: 'center' }}>
+          <div className="contact-grid" style={{ position: 'relative' }}>
 
             {/* Info card */}
             <motion.div initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
@@ -110,7 +111,7 @@ export default function Contact() {
               initial={{ opacity: 0, x: 16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
               style={{ display: 'flex', flexDirection: 'column', gap: '1rem', background: 'var(--surface)', border: '1px solid var(--border-hi)', borderRadius: 6, padding: '1.75rem', boxShadow: '0 20px 50px -20px rgba(0,0,0,0.5)' }}
             >
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <div className="contact-form-row">
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>{t.contact.formName}</span>
                   <input value={form.name} onChange={set('name')} placeholder={t.contact.placeholderName} className="input" />

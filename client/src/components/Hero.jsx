@@ -55,7 +55,7 @@ export default function Hero() {
         setGlow({ x: e.clientX - r.left, y: e.clientY - r.top, active: true });
       }}
       onMouseLeave={() => setGlow(g => ({ ...g, active: false }))}
-      style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: 80, paddingBottom: 40, position: 'relative', overflow: 'hidden' }}>
+      style={{ minHeight: 'var(--vh100)', display: 'flex', alignItems: 'center', paddingTop: 80, paddingBottom: 40, position: 'relative', overflow: 'hidden' }}>
 
       {/* Cursor-follow glow */}
       <div style={{
@@ -70,6 +70,7 @@ export default function Hero() {
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none',
         backgroundImage: 'linear-gradient(rgba(232,255,110,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(232,255,110,0.025) 1px,transparent 1px)',
         backgroundSize: '80px 80px',
+        WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent)',
         maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent)',
       }} />
       {/* Ambient blob */}
@@ -79,7 +80,7 @@ export default function Hero() {
       }} />
 
       <div className="container" style={{ width: '100%' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
+        <div className="hero-grid">
 
           {/* Left  editorial */}
           <div>
@@ -109,7 +110,7 @@ export default function Hero() {
               <a href="#projects" className="btn">{t.hero.ctaProjects}</a>
             </motion.div>
 
-            <motion.div {...fadeUp(0.6)} style={{ display: 'flex', gap: '2rem' }}>
+            <motion.div {...fadeUp(0.6)} className="hero-stats">
               {[
                 { n: '12mo', label: t.hero.stat1 },
                 { n: '85%',  label: t.hero.stat2 },

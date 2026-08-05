@@ -52,11 +52,12 @@ export default function About() {
       <div className="container">
         <SectionHeader tag={t.about.tag} heading={t.about.heading} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '3.5rem', alignItems: 'center', justifyItems: 'center' }}>
+        <div className="about-grid">
 
           {/* Photo + animated backdrop */}
           <motion.div
             ref={wrapRef}
+            className="about-photo"
             onMouseMove={handleMove}
             onMouseLeave={resetTilt}
             initial={{ opacity: 0, scale: 0.94 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
