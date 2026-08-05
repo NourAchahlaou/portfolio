@@ -18,16 +18,16 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.body.trim()) {
-      toast.error('Please fill in all required fields');
+      toast.error(t.contact.toastMissing);
       return;
     }
     setLoading(true);
     try {
       await contactApi.send(form);
-      toast.success("Message sent  I'll reply within 24h");
+      toast.success(t.contact.toastSuccess);
       setForm(INITIAL);
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Something went wrong');
+      toast.error(err.response?.data?.message || t.contact.toastError);
     } finally {
       setLoading(false);
     }
@@ -80,10 +80,10 @@ export default function Contact() {
               </div>
 
               {[
-                { label: 'email',    value: 'achahlaou.nour@gmail.com',             href: 'mailto:achahlaou.nour@gmail.com' },
-                { label: 'phone',    value: '+216 28 698 666',                        href: 'tel:+21628698666' },
-                { label: 'github',   value: 'NourAchahlaou',                          href: 'https://github.com/NourAchahlaou' },
-                { label: 'linkedin', value: 'nour-achahlaou',                         href: 'https://linkedin.com/in/nour-achahlaou-96746227b' },
+                { label: t.contact.labelEmail,    value: 'achahlaou.nour@gmail.com',             href: 'mailto:achahlaou.nour@gmail.com' },
+                { label: t.contact.labelPhone,    value: '+216 28 698 666',                        href: 'tel:+21628698666' },
+                { label: t.contact.labelGithub,   value: 'NourAchahlaou',                          href: 'https://github.com/NourAchahlaou' },
+                { label: t.contact.labelLinkedin, value: 'nour-achahlaou',                         href: 'https://linkedin.com/in/nour-achahlaou-96746227b' },
               ].map(({ label, value, href }) => (
                 <div key={label} style={{ marginBottom: '1.5rem', paddingBottom: '1.5rem', borderBottom: '1px solid var(--border)' }}>
                   <p style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em', marginBottom: '0.35rem' }}>{label}</p>
@@ -112,24 +112,24 @@ export default function Contact() {
             >
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>name *</span>
-                  <input value={form.name} onChange={set('name')} placeholder="Jane Smith" className="input" />
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>{t.contact.formName}</span>
+                  <input value={form.name} onChange={set('name')} placeholder={t.contact.placeholderName} className="input" />
                 </label>
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>email *</span>
-                  <input type="email" value={form.email} onChange={set('email')} placeholder="jane@company.com" className="input" />
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>{t.contact.formEmail}</span>
+                  <input type="email" value={form.email} onChange={set('email')} placeholder={t.contact.placeholderEmail} className="input" />
                 </label>
               </div>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>subject</span>
-                <input value={form.subject} onChange={set('subject')} placeholder="Job offer / Freelance project / …" className="input" />
+                <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>{t.contact.formSubject}</span>
+                <input value={form.subject} onChange={set('subject')} placeholder={t.contact.placeholderSubject} className="input" />
               </label>
               <label style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>message *</span>
-                <textarea value={form.body} onChange={set('body')} rows={5} placeholder="Tell me about the role or project…" className="input" />
+                <span style={{ fontFamily: 'var(--mono)', fontSize: '0.58rem', color: 'var(--txt3)', letterSpacing: '0.15em' }}>{t.contact.formMessage}</span>
+                <textarea value={form.body} onChange={set('body')} rows={5} placeholder={t.contact.placeholderMessage} className="input" />
               </label>
               <button type="submit" disabled={loading} className="btn btn-primary" style={{ alignSelf: 'flex-start', opacity: loading ? 0.7 : 1, transition: 'opacity 0.15s' }}>
-                {loading ? 'sending…' : 'send message →'}
+                {loading ? t.contact.sending : t.contact.submit}
               </button>
             </motion.form>
           </div>

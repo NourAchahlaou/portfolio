@@ -107,7 +107,9 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', closeHandModelForReal);
 }
 
-// ---- gesture tuning ----
+
+const SOURCE_URL = 'https://github.com/NourAchahlaou/portfolio';
+
 const EXTEND_RATIO = 1.15;   // tip-to-wrist vs pip-to-wrist distance ratio to count a finger as "extended"
 const DEBOUNCE_FRAMES = 5;   // consecutive consistent frames needed before 'up'/'down' commits (avoids flicker)
 const STOP_DEBOUNCE_FRAMES = 2; // shorter debounce for 'stop' - stopping should feel immediate, not laggy
@@ -161,6 +163,7 @@ export default function HandScrollControl() {
   const [supported, setSupported] = useState(true);
   const [status, setStatus] = useState('idle'); // idle | requesting | loading | active | denied | error
   const [gesture, setGesture] = useState('stop'); // 'up' | 'down' | 'stop' - for the UI indicator only
+  const [buttonHover, setButtonHover] = useState(false); // collapsed button: icon-only, expands label on hover
 
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -446,7 +449,15 @@ export default function HandScrollControl() {
             </div>
 
             <div style={{ padding: '0.6rem 0.7rem', fontFamily: 'var(--mono)', fontSize: '0.68rem', color: 'var(--txt2)', lineHeight: 1.5 }}>
-              {status === 'active' ? t.hintActive : t.hintPrivacy}
+              {status === 'active' ? t.hintActive : t.hintPrivacy}{' '}
+              <a
+                href={SOURCE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--accent)', textDecoration: 'underline', whiteSpace: 'nowrap' }}
+              >
+                {t.viewSource}
+              </a>
             </div>
           </motion.div>
         )}
@@ -454,20 +465,34 @@ export default function HandScrollControl() {
 
       <motion.button
         onClick={isOpen ? stop : start}
+        onMouseEnter={() => setButtonHover(true)}
+        onMouseLeave={() => setButtonHover(false)}
+        onFocus={() => setButtonHover(true)}
+        onBlur={() => setButtonHover(false)}
         whileTap={{ scale: 0.94 }}
         title={t.toggleTitle}
+        aria-label={isOpen ? t.close : t.toggleTitle}
         style={{
-          display: 'flex', alignItems: 'center', gap: '0.5rem',
-          padding: '0.65rem 1rem', borderRadius: 999,
+          display: 'flex', alignItems: 'center', gap: isOpen || buttonHover ? '0.5rem' : 0,
+          padding: isOpen || buttonHover ? '0.6rem 0.9rem' : '0.6rem',
+          borderRadius: 999,
           background: isOpen ? 'var(--surface)' : 'var(--accent)',
           color: isOpen ? 'var(--txt)' : '#0e0e10',
           border: isOpen ? '1px solid var(--border-hi)' : 'none',
-          fontFamily: 'var(--mono)', fontSize: '0.72rem', fontWeight: 600,
-          cursor: 'pointer', boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
+          fontFamily: 'var(--mono)', fontSize: '0.7rem', fontWeight: 600,
+          cursor: 'pointer', boxShadow: '0 6px 16px rgba(0,0,0,0.25)',
+          overflow: 'hidden', transition: 'padding 0.15s ease, gap 0.15s ease',
         }}
       >
-        {isOpen ? <X size={15} /> : <Hand size={15} />}
-        {isOpen ? t.close : t.open}
+        {isOpen ? <X size={14} /> : <Hand size={14} />}
+        <span style={{
+          display: 'inline-block', whiteSpace: 'nowrap',
+          maxWidth: (isOpen || buttonHover) ? 160 : 0,
+          opacity: (isOpen || buttonHover) ? 1 : 0,
+          transition: 'max-width 0.15s ease, opacity 0.1s ease',
+        }}>
+          {isOpen ? t.close : t.open}
+        </span>
       </motion.button>
 
       <style>{`.spin { animation: hsc-spin 1s linear infinite; } @keyframes hsc-spin { to { transform: rotate(360deg); } }`}</style>
@@ -493,29 +518,31 @@ const HAND_CONNECTIONS = [
 
 const TEXT = {
   en: {
-    open: 'hand scroll',
+    open: 'hand scroll (optional)',
     close: 'close',
-    toggleTitle: 'Scroll with your hand (camera-based demo)',
+    toggleTitle: 'Optional demo: scroll with your hand via webcam',
     requesting: 'requesting camera...',
     loading: 'loading model...',
     denied: 'camera access denied  you can still scroll normally.',
     error: 'could not start  camera may be in use elsewhere.',
     hintActive: '☝️ index finger = scroll up. ✌️ two fingers = scroll down. ✊ fist / 🖐 open palm = stop. everything runs locally  nothing is recorded or uploaded.',
-    hintPrivacy: 'this uses your webcam + an on-device AI model to let you scroll with hand gestures. nothing leaves your browser.',
+    hintPrivacy: 'optional demo. uses your webcam + an on-device AI model to let you scroll with hand gestures. nothing leaves your browser  normal scrolling always works too.',
+    viewSource: '(view source)',
     gestureUp: 'scrolling up',
     gestureDown: 'scrolling down',
     gestureStop: 'not scrolling',
   },
   fr: {
-    open: 'défilement main',
+    open: 'défilement main (optionnel)',
     close: 'fermer',
-    toggleTitle: 'Faire défiler avec la main (démo caméra)',
+    toggleTitle: 'Démo optionnelle : défiler avec la main via la webcam',
     requesting: 'demande d\u2019accès à la caméra...',
     loading: 'chargement du modèle...',
     denied: 'accès caméra refusé  le défilement classique reste disponible.',
     error: 'démarrage impossible  la caméra est peut-être déjà utilisée.',
     hintActive: '☝️ index seul = défiler vers le haut. ✌️ deux doigts = défiler vers le bas. ✊ poing / 🖐 main ouverte = arrêt. tout s\u2019exécute localement.',
-    hintPrivacy: 'utilise votre webcam et un modèle IA local pour défiler avec des gestes de la main. rien ne quitte votre navigateur.',
+    hintPrivacy: 'démo optionnelle. utilise votre webcam et un modèle IA local pour défiler avec des gestes de la main. rien ne quitte votre navigateur  le défilement classique reste toujours disponible.',
+    viewSource: '(voir le code)',
     gestureUp: 'défilement haut',
     gestureDown: 'défilement bas',
     gestureStop: 'à l\u2019arrêt',
