@@ -5,7 +5,7 @@ const dict = {
     nav: { about: 'about', experience: 'experience', projects: 'projects', skills: 'skills', contact: 'contact', cv: 'download CV' },
     hero: {
       available: 'available for hire',
-      roleTop: 'Full‑Stack', roleMid: 'Engineer', roleEnd: '& ML Builder',
+      roleTop: 'Full‑Stack', roleMid: 'Engineer', roleEnd: '& AI Specialist',
       tagline: 'FULL-STACK · ML SYSTEMS · REMOTE',
       desc: 'I ship production systems  from real-time aerospace inspection at Airbus Atlantic to B2B commerce portals. Architecture to deployment, end to end.',
       ctaContact: 'get in touch', ctaProjects: 'see my work →', scroll: 'scroll',
@@ -13,7 +13,7 @@ const dict = {
     },
     about: {
       tag: 'about', heading: 'A bit about me',
-      p1: "Computer-vision engineer turned full-stack builder. I trained YOLOv8 models for Airbus Atlantic's factory floor, then ended up owning the whole stack around them \u2014 FastAPI, React, Docker, the works.",
+      p1: "Full-stack engineer with a computer-vision background \u2014 I shipped YOLOv8 detection models into Airbus Atlantic's production line, then took ownership of the stack around them: FastAPI, React, Docker, deployment and all.",
       p2: "Based in Tunis, open to remote.",
       badge: 'Full-stack engineer',
     },
@@ -52,7 +52,7 @@ fr: {
     available: 'disponible à l’embauche',
     roleTop: 'Ingénieur',
     roleMid: 'Full-Stack',
-    roleEnd: '& IA',
+    roleEnd: '& Spécialiste IA',
     tagline: 'FULL-STACK · SYSTÈMES IA · TÉLÉTRAVAIL',
     desc: "Je conçois et déploie des systèmes en production  de l’inspection aéronautique en temps réel chez Airbus Atlantic aux plateformes B2B. De l’architecture au déploiement, de bout en bout.",
     ctaContact: 'me contacter',
@@ -65,9 +65,9 @@ fr: {
   about: {
     tag: 'à propos',
     heading: 'Qui suis-je ?',
-    p1: "Ingénieur en vision par ordinateur devenu développeur full-stack. J’ai entraîné des modèles YOLOv8 pour la chaîne de production d’Airbus Atlantic, avant de finir par gérer toute la stack autour \u2014 FastAPI, React, Docker, et le reste.",
+    p1: "Ingénieur full-stack avec une expérience en vision par ordinateur \u2014 j\u2019ai déployé des modèles de détection YOLOv8 sur la chaîne de production d\u2019Airbus Atlantic, avant de prendre en charge toute la stack autour : FastAPI, React, Docker, jusqu\u2019au déploiement.",
     p2: "Basé à Tunis, ouvert au télétravail.",
-    badge: 'vision par ordinateur',
+    badge: 'Ingénieur full-stack',
   },
   experience: {
     tag: 'expérience',
