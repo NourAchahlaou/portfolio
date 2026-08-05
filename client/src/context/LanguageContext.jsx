@@ -13,11 +13,11 @@ const dict = {
     },
     about: {
       tag: 'about', heading: 'A bit about me',
-      p1: "Full-stack engineer with a computer-vision background \u2014 I shipped YOLOv8 detection models into Airbus Atlantic's production line, then took ownership of the stack around them: FastAPI, React, Docker, deployment and all.",
+      p1: "Full-stack engineer with a computer-vision background. I shipped YOLOv8 detection models into Airbus Atlantic's production line, then took ownership of the stack around them: FastAPI, React, Docker, deployment and all.",
       p2: "Based in Tunis, open to remote.",
       badge: 'Full-stack engineer',
     },
-    experience: { tag: 'experience', heading: 'Experience', sub: 'Internships and freelance work since 2023 \u2014 full-stack, ML, and a bit of embedded/industrial engineering.' },
+    experience: { tag: 'experience', heading: 'Experience', sub: 'Internships and freelance work since 2023, full-stack, ML, and a bit of embedded/industrial engineering.' },
     projects: { tag: 'projects', heading: "Things I've *built*" },
     skills: { tag: 'skills', heading: "What I *work with*" },
     contact: {
@@ -65,7 +65,7 @@ fr: {
   about: {
     tag: 'à propos',
     heading: 'Qui suis-je ?',
-    p1: "Ingénieur full-stack avec une expérience en vision par ordinateur \u2014 j\u2019ai déployé des modèles de détection YOLOv8 sur la chaîne de production d\u2019Airbus Atlantic, avant de prendre en charge toute la stack autour : FastAPI, React, Docker, jusqu\u2019au déploiement.",
+    p1: "Ingénieur full-stack avec une expérience en vision par ordinateur, j\u2019ai déployé des modèles de détection YOLOv8 sur la chaîne de production d\u2019Airbus Atlantic, avant de prendre en charge toute la stack autour : FastAPI, React, Docker, jusqu\u2019au déploiement.",
     p2: "Basé à Tunis, ouvert au télétravail.",
     badge: 'Ingénieur full-stack',
   },
